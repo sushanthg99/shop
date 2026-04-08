@@ -28,7 +28,10 @@ export interface CartContextType {
 
 export interface AuthContextType {
   user: User | null;
-  login: (email: string, password: string) => Promise<boolean>;
+  isGuest: boolean;
+  login: (email: string, password: string) => Promise<"ok" | "wrong_password" | "not_found">;
+  register: (name: string, email: string, password: string) => Promise<"ok" | "already_exists">;
+  loginAsGuest: () => void;
   logout: () => void;
   isAuthenticated: boolean;
 }
